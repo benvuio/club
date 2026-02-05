@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>CLB Ngoại Khoá – THPT Phú Mỹ</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f7;
+}
+
+/* ===== BANNER ===== */
+.banner {
+    height: 320px;
+    background: url("banner.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.title-box {
+    background: rgba(0,0,0,0.55);
+    padding: 30px 60px;
+    border-radius: 10px;
+    animation: fadeDown 1s ease;
+}
+
+.title-box h1 {
+    margin: 0;
+    color: white;
+    text-align: center;
+    font-size: 36px;
+    line-height: 1.4;
+}
+
+/* ===== TRANG CHỦ ===== */
+.container {
+    width: 85%;
+    margin: 50px auto;
+}
+
+.club {
+    background: white;
+    padding: 25px;
+    display: flex;
+    gap: 25px;
+    margin-bottom: 30px;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.club:hover {
+    transform: translateY(-5px);
+}
+
+.club img {
+    width: 200px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.club h2 {
+    margin-top: 0;
+}
+
+.club button {
+    background: #2980b9;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.club button:hover {
+    background: #1f6391;
+}
+
+/* ===== TRANG CHI TIẾT ===== */
+.detail {
+    display: none;
+    width: 80%;
+    margin: 50px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    animation: fadeIn 0.6s ease;
+}
+
+.detail img {
+    width: 480px;
+    max-width: 100%;
+    display: block;
+    margin: 25px auto;
+    border-radius: 10px;
+}
+
+.back-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.back-btn:hover {
+    background: #c0392b;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<script>
+function showDetail(id) {
+    document.getElementById("home").style.display = "none";
+    document.querySelectorAll(".detail").forEach(d => d.style.display = "none");
+    document.getElementById(id).style.display = "block";
+    window.scrollTo(0,0);
+}
+
+function goHome() {
+    document.getElementById("home").style.display = "block";
+    document.querySelectorAll(".detail").forEach(d => d.style.display = "none");
+    window.scrollTo(0,0);
+}
+</script>
+</head>
+
+<body>
+
+<!-- ===== BANNER ===== -->
+<header class="banner">
+    <div class="title-box">
+        <h1>CLB Ngoại Khoá<br>THPT Phú Mỹ</h1>
+    </div>
+</header>
+
+<!-- ===== TRANG CHỦ ===== -->
+<div id="home" class="container">
+
+<div class="club">
+    <img src="sach.jpg">
+    <div>
+        <h2>CLB Sách</h2>
+        <p>Câu lạc bộ Sách là không gian dành cho những bạn yêu thích đọc và khám phá tri thức. Tại đây, các thành viên cùng nhau chia sẻ cảm nhận về những cuốn sách hay, trao đổi góc nhìn mới mẻ và rèn luyện tư duy phản biện. Tham gia Câu lạc bộ Sách không chỉ giúp mở rộng hiểu biết mà còn nuôi dưỡng thói quen đọc sách và tình yêu tri thức lâu dài.</p>
+        <button onclick="showDetail('sach')">Xem chi tiết</button>
+    </div>
+</div>
+
+<div class="club">
+    <img src="caulong.jpg">
+    <div>
+        <h2>CLB Cầu lông</h2>
+        <p>CLB giúp học sinh rèn luyện sức khỏe và tinh thần thể thao.</p>
+        <button onclick="showDetail('caulong')">Xem chi tiết</button>
+    </div>
+</div>
+
+<div class="club">
+    <img src="yeuthuong.jpg">
+    <div>
+        <h2>CLB Vòng tay yêu thương</h2>
+        <p>Câu lạc bộ Cầu lông là nơi hội tụ của những bạn trẻ yêu thích vận động và rèn luyện sức khỏe. Với các buổi tập luyện và giao lưu thường xuyên, câu lạc bộ giúp nâng cao thể lực, kỹ năng thi đấu cũng như tinh thần đồng đội. Đây là môi trường năng động, lành mạnh để giải tỏa căng thẳng và phát triển lối sống tích cực.</p>
+        <button onclick="showDetail('yeuthuong')">Xem chi tiết</button>
+    </div>
+</div>
+
+</div>
+
+<!-- ===== CHI TIẾT CLB ===== -->
+<div id="sach" class="detail">
+<h2>CLB Sách – THPT Phú Mỹ</h2>
+<img src="sach.jpg">
+<p>
+CLB Sách giúp học sinh hình thành thói quen đọc, phát triển tư duy
+và kỹ năng sống thông qua các buổi sinh hoạt định kỳ.
+</p>
+<button class="back-btn" onclick="goHome()">⬅ Quay lại</button>
+</div>
+
+<div id="caulong" class="detail">
+<h2>CLB Cầu lông – THPT Phú Mỹ</h2>
+<img src="caulong.jpg">
+<p>
+CLB Cầu lông giúp học sinh nâng cao thể lực, tinh thần đoàn kết
+và tham gia các hoạt động thi đấu lành mạnh.
+</p>
+<button class="back-btn" onclick="goHome()">⬅ Quay lại</button>
+</div>
+
+<div id="yeuthuong" class="detail">
+<h2>CLB Vòng tay yêu thương – THPT Phú Mỹ</h2>
+<img src="yeuthuong.jpg">
+<p>
+Câu lạc bộ Vòng Tay Yêu Thương được thành lập với mục tiêu lan tỏa tình yêu thương và tinh thần sẻ chia trong cộng đồng. Câu lạc bộ tổ chức nhiều hoạt động thiện nguyện ý nghĩa, giúp đỡ những hoàn cảnh khó khăn và kết nối những tấm lòng nhân ái. Tham gia CLB là cơ hội để mỗi thành viên sống trách nhiệm hơn và góp phần xây dựng một xã hội tốt đẹp.
+</p>
+<button class="back-btn" onclick="goHome()">⬅ Quay lại</button>
+</div>
+
+</body>
+</html>
